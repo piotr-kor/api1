@@ -1,0 +1,11 @@
+# Biblioteki Composera
+/vendor/
+
+#Skrypt Composera
+composer.phar
+
+# Pliki systemowe
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
