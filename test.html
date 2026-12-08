@@ -45,7 +45,7 @@
     <pre id="output"></pre>
   </div>
   <script>
-    const API_URL = "http://localhost/api1/api/api.php/notes"; // zmień ścieżkę jeśli plik jest gdzie indziej
+    const API_URL = "http://localhost/api1/api/api.php/notes";
 
     const token = localStorage.getItem("token");
     //if (!token) return;
@@ -58,7 +58,7 @@
 
       if (method === "GET") {
         const id = document.getElementById("getId").value;
-        if (id) url += "?id=" + encodeURIComponent(id);
+        if (id) url += "/" + encodeURIComponent(id);
       }
 
       if (method === "POST") {
@@ -70,14 +70,14 @@
       if (method === "PUT" || method === "PATCH") {
         const id = document.getElementById("putId").value;
         const content = document.getElementById("putContent").value;
-        if (id) url += "?id=" + encodeURIComponent(id);
+        if (id) url += "/" + encodeURIComponent(id);
         body = JSON.stringify({ content });
         options.body = body;
       }
 
       if (method === "DELETE") {
         const id = document.getElementById("deleteId").value;
-        if (id) url += "?id=" + encodeURIComponent(id);
+        if (id) url += "/" + encodeURIComponent(id);
       }
 
       let responseText = "";
